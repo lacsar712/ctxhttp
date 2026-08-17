@@ -8,7 +8,7 @@ import (
 
 // GetBody fetches url. Must abort when ctx is canceled.
 func GetBody(ctx context.Context, client *http.Client, url string) ([]byte, error) {
-	req, err := http.NewRequest(http.MethodGet, url, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return nil, err
 	}
